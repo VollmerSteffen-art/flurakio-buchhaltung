@@ -1,0 +1,60 @@
+{
+  "geprueft": true,
+  "hinweis": "Kontennummern am 04.12.2026 gegen die DATEV-Kontenrahmen 2026 abgeglichen: SKR 03 Art.-Nr. 11174 und SKR 04 Art.-Nr. 11175 (Stand 2026-01-01, datev.de). Alle Nummern und Bezeichnungen gefunden, 8400/8300 bzw. 4400/4300 sind dort als Automatikkonten (AM) markiert. Hardware = Geringwertige Wirtschaftsgüter (0480/0670), teurere Geräte gehören ins Anlagevermögen mit Abschreibung, das entscheidet der Steuerberater. Telefon = 4920/6805, Internet = Internetkosten 4925/6810 (seit 04.12.2026 getrennt). Erlöse 0 % = Konto Erlöse (8200/4200).",
+  "skr03": {
+    "geldkonto": "1200",
+    "aufwand": {
+      "Software und Abos": "4964",
+      "Server und Hosting": "4806",
+      "Hardware": "0480",
+      "Büromaterial": "4930",
+      "Telefon": "4920",
+      "Internet": "4925",
+      "Fahrtkosten": "4673",
+      "Werbung": "4600",
+      "Fortbildung": "4945",
+      "Versicherungen": "4360",
+      "Gebühren und Beiträge": "4380",
+      "Beratung": "4950",
+      "Sonstiges": "4900"
+    },
+    "erloese": {
+      "19": "8400",
+      "7": "8300",
+      "0": "8200"
+    },
+    "automatik": [
+      "8400",
+      "8300"
+    ],
+    "kleinunternehmer": "8192"
+  },
+  "skr04": {
+    "geldkonto": "1800",
+    "aufwand": {
+      "Software und Abos": "6837",
+      "Server und Hosting": "6495",
+      "Hardware": "0670",
+      "Büromaterial": "6815",
+      "Telefon": "6805",
+      "Internet": "6810",
+      "Fahrtkosten": "6673",
+      "Werbung": "6600",
+      "Fortbildung": "6821",
+      "Versicherungen": "6400",
+      "Gebühren und Beiträge": "6420",
+      "Beratung": "6825",
+      "Sonstiges": "6300"
+    },
+    "erloese": {
+      "19": "4400",
+      "7": "4300",
+      "0": "4200"
+    },
+    "automatik": [
+      "4400",
+      "4300"
+    ],
+    "kleinunternehmer": "4184"
+  }
+}

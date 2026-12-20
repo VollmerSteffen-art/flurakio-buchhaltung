@@ -1,0 +1,63 @@
+/* Flurakio-Menü (ME, 13.12.2026) · © 2026 Flurakio, MIT-Lizenz
+   Vorlage in 02_Programme/_gemeinsam/menue/, jedes Programm hat eine eigene Kopie.
+   Farben setzt das Programm selbst über diese Variablen (hell und dunkel):
+   --sb-bg (Leiste), --sb-fl (Grundfarbe unter der Leiste), --sb-t (Schrift), --sb-g (Gruppen), --sb-on (gewählt), --sb-r (Rand),
+   --sb-ak/--sb-ak2 (Knopf „neu“, Verlauf), --sb-ak-t (Schrift darauf), --sb-an (gewählt in der Handy-Leiste), --sb-blatt (Mehr-Blatt),
+   --sb-z (Ebene: muss unter den Fenstern des Programms liegen). */
+.sb{position:fixed;top:14px;left:max(14px,env(safe-area-inset-left));bottom:14px;width:252px;z-index:var(--sb-z,60);display:flex;flex-direction:column;padding:12px 10px;border-radius:26px;background:var(--sb-bg);background-color:var(--sb-fl,transparent);color:var(--sb-t);border:1px solid var(--sb-r);box-shadow:0 20px 50px rgba(14,24,56,.28);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);box-sizing:border-box;font-family:inherit}
+body.sb-bewegt .sb{transition:width .3s}
+.sb svg,.mehr svg,.mnavu svg{flex:none}
+.sb-kopf{display:flex;align-items:center;gap:10px;padding:2px 4px 10px;position:relative}
+.sb-logo{width:42px;height:42px;border-radius:13px;background:#fff;display:grid;place-items:center;flex:none;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+.sb-logo svg{width:20px;height:27px}
+.sb-marke{line-height:1.15;white-space:nowrap;overflow:hidden}
+.sb-marke b{display:block;font-size:15px;font-weight:700}.sb-marke small{font-size:12px;color:var(--sb-g)}
+.sb-klapp{position:absolute;right:-24px;top:10px;width:30px;height:30px;border-radius:50%;border:0;background:#fff;color:#0E1838;box-shadow:0 4px 12px rgba(0,0,0,.25);cursor:pointer;font-size:18px;line-height:1;display:grid;place-items:center;padding:0;transition:transform .3s}
+.sb-neu{display:flex;align-items:center;gap:10px;margin:2px 0 8px;padding:11px 12px;border-radius:14px;border:0;background:linear-gradient(135deg,var(--sb-ak2),var(--sb-ak));color:var(--sb-ak-t,#fff);font:inherit;font-weight:700;font-size:15px;cursor:pointer;white-space:nowrap;overflow:hidden;box-shadow:0 8px 20px rgba(0,0,0,.22);min-height:44px;width:100%;text-align:left}
+.sb-neu[hidden]{display:none}
+.sb-neu .t{overflow:hidden;text-overflow:ellipsis}
+.sb-liste{flex:1;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;margin:0 -2px;padding:0 2px}
+.sb-liste::-webkit-scrollbar{display:none}
+.sb-gr{font-size:11px;font-weight:700;letter-spacing:1.1px;text-transform:uppercase;color:var(--sb-g);margin:10px 10px 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sb-pkt{display:flex;align-items:center;gap:12px;width:100%;padding:8px 12px;margin:0;border-radius:13px;border:1px solid transparent;background:none;color:var(--sb-t);font:inherit;font-size:15px;font-weight:400;cursor:pointer;text-align:left;white-space:nowrap;position:relative;min-height:42px;box-shadow:none;box-sizing:border-box;line-height:1.2}
+.sb-pkt:hover{background:rgba(255,255,255,.07)}
+.sb-pkt.on{background:var(--sb-on);border-color:var(--sb-r);box-shadow:inset 0 1px 0 rgba(255,255,255,.14)}
+.sb-pkt:focus-visible,.sb-neu:focus-visible,.mnavu button:focus-visible,.sb-klapp:focus-visible{outline:3px solid var(--sb-ak2);outline-offset:2px}
+.sb-pkt .t{flex:1;overflow:hidden;text-overflow:ellipsis}
+.sb-bdg{min-width:22px;height:22px;padding:0 6px;border-radius:999px;font-size:12px;font-weight:700;display:inline-grid;place-items:center;flex:none;line-height:1;box-sizing:border-box}
+.sb-bdg.r{background:#e5484d;color:#fff}.sb-bdg.o{background:#F28C28;color:#0E1838}
+.sb-fuss{border-top:1px solid var(--sb-r);padding-top:8px;margin-top:6px}
+.fl-tip{position:fixed;z-index:9999;pointer-events:none;white-space:nowrap;background:#0E1838;color:#fff;font:600 13px/1.2 system-ui,-apple-system,sans-serif;padding:7px 11px;border-radius:9px;box-shadow:0 6px 18px rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.12);transform:translateY(-50%)}
+.mnavu,.mehr{display:none}
+/* Computer und Tablet */
+@media (min-width:761px) and (min-height:501px){
+ body.mit-sb{padding-left:calc(280px + env(safe-area-inset-left))}
+ body.mit-sb.sb-bewegt{transition:padding .3s}
+ body.mit-sb.sb-zu{padding-left:calc(104px + env(safe-area-inset-left))}
+ body.sb-zu .sb{width:76px}
+ body.sb-zu .sb-marke,body.sb-zu .sb-gr,body.sb-zu .sb-pkt .t,body.sb-zu .sb-neu .t{display:none}
+ body.sb-zu .sb-pkt{justify-content:center;padding:9px 0}
+ body.sb-zu .sb-neu{justify-content:center;padding:11px 0}
+ body.sb-zu .sb-klapp{transform:rotate(180deg);right:-26px}
+ body.sb-zu .sb-pkt .sb-bdg{position:absolute;top:2px;right:5px;min-width:18px;height:18px;font-size:11px;padding:0 4px}
+ body.sb-zu .sb-liste>.sb-gr{height:0;margin:6px 8px;border-top:1px solid var(--sb-r);font-size:0}
+}
+/* Tablet: aufgeklappte Leiste liegt über dem Inhalt */
+@media (min-width:761px) and (max-width:1099px) and (min-height:501px){body.mit-sb{padding-left:calc(104px + env(safe-area-inset-left))}body.mit-sb:not(.sb-zu) .sb{box-shadow:0 20px 70px rgba(14,24,56,.5)}}
+/* Handy hoch und quer (flach): Leiste unten */
+@media (max-width:760px),(max-height:500px){
+ .sb{display:none}
+ body.mit-sb{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+ .mnavu{display:flex;position:fixed;left:max(10px,env(safe-area-inset-left));right:max(10px,env(safe-area-inset-right));bottom:max(10px,env(safe-area-inset-bottom));height:66px;z-index:var(--sb-z,60);align-items:center;justify-content:space-around;padding:0 4px;border-radius:24px;background:var(--sb-bg);background-color:var(--sb-fl,transparent);border:1px solid var(--sb-r);box-shadow:0 14px 40px rgba(14,24,56,.3);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);max-width:560px;margin:0 auto;box-sizing:border-box}
+ .mnavu button{background:none;border:0;color:var(--sb-t);font:inherit;font-size:11px;font-weight:500;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;position:relative;padding:6px 2px;min-width:58px;max-width:84px;box-shadow:none;border-radius:12px;margin:0;min-height:0;line-height:1.2}
+ .mnavu button span:not(.sb-bdg){max-width:80px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ .mnavu button.on{color:var(--sb-an,var(--sb-ak2))}
+ .mnavu .plus{width:54px;height:54px;min-width:0;border-radius:18px;background:linear-gradient(135deg,var(--sb-ak2),var(--sb-ak));color:var(--sb-ak-t,#fff);margin-top:-26px;box-shadow:0 8px 20px rgba(0,0,0,.3);display:grid;place-items:center;padding:0}
+ .mnavu .sb-bdg{position:absolute;top:0;right:9px;min-width:17px;height:17px;font-size:10px;padding:0 4px}
+ .mehr.auf{display:block;position:fixed;inset:0;z-index:calc(var(--sb-z,60) + 5);background:rgba(11,20,36,.45);animation:mehrEin .2s}
+ .mehr-blatt{position:absolute;left:max(8px,env(safe-area-inset-left));right:max(8px,env(safe-area-inset-right));bottom:calc(max(10px,env(safe-area-inset-bottom)) + 74px);max-height:calc(100dvh - 110px);max-width:560px;margin:0 auto;overflow:auto;-webkit-overflow-scrolling:touch;border-radius:24px;padding:8px 10px 12px;background:var(--sb-blatt);color:var(--sb-t);box-shadow:0 -10px 40px rgba(0,0,0,.35);animation:blattEin .25s cubic-bezier(.2,.8,.2,1);box-sizing:border-box}
+ .mehr-griff{width:40px;height:5px;border-radius:9px;background:rgba(255,255,255,.3);margin:4px auto 4px}
+}
+@keyframes mehrEin{from{opacity:0}}@keyframes blattEin{from{transform:translateY(30px);opacity:0}}
+@media (prefers-reduced-motion:reduce){.sb,.sb-klapp,body.mit-sb{transition:none!important}.mehr.auf,.mehr-blatt{animation:none}}
+@media print{.sb,.mnavu,.mehr,.fl-tip{display:none!important}body.mit-sb{padding:0!important}}

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Flurakio Buchhaltung</title>
+<link rel="icon" href="/web/marke.svg">
+<link rel="stylesheet" href="/web/app.css">
+<link rel="stylesheet" href="/web/symbole.css">
+<link rel="stylesheet" href="/web/fl_menue.css">
+<script>document.documentElement.dataset.thema = localStorage.getItem("thema") ||
+  (matchMedia("(prefers-color-scheme: dark)").matches ? "dunkel" : "hell");</script>
+</head>
+<body>
+<header class="leiste">
+  <div class="logo" aria-label="Flurakio Buchhaltung">
+    <svg viewBox="0 0 94 127" aria-hidden="true"><rect class="neutral" x="0" y="0" width="28" height="28" rx="9"/><rect class="neutral" x="33" y="0" width="28" height="28" rx="9"/><rect class="neutral" x="66" y="0" width="28" height="28" rx="9"/><rect x="0" y="33" width="28" height="28" rx="14" fill="#FF8A3D"/><rect class="neutral" x="0" y="66" width="28" height="28" rx="9"/><rect class="neutral" x="33" y="66" width="28" height="28" rx="9"/><rect class="neutral" x="0" y="99" width="28" height="28" rx="9"/></svg>
+    <div><b>Flurakio Buchhaltung</b><span>Kostenlos · offener Code · flurakio.de</span></div>
+  </div>
+  <div class="rechts"><span><span class="punkt"></span>Nur auf diesem Mac</span>
+    <button class="knopf rund anl-knopf" id="anl" title="Anleitung: so funktioniert das Programm"><span>?</span>Anleitung</button>
+    <button class="sw2" id="thema" type="button" role="switch" aria-checked="false" aria-label="Dunkelmodus ein oder aus" title="Hell / Dunkel"><span class="kn"><svg class="sun" viewBox="-.4 -.4 18 18" aria-hidden="true"><rect x="8" y="0" width="1.6" height="1.6" rx=".35"/><rect x="2" y="2" width="1.6" height="1.6" rx=".35"/><rect x="14" y="2" width="1.6" height="1.6" rx=".35"/><rect x="8" y="4" width="1.6" height="1.6" rx=".35"/><rect x="6" y="6" width="1.6" height="1.6" rx=".35"/><rect x="8" y="6" width="1.6" height="1.6" rx=".35"/><rect x="10" y="6" width="1.6" height="1.6" rx=".35"/><rect x="0" y="8" width="1.6" height="1.6" rx=".35"/><rect x="4" y="8" width="1.6" height="1.6" rx=".35"/><rect x="6" y="8" width="1.6" height="1.6" rx=".35"/><rect x="8" y="8" width="1.6" height="1.6" rx=".35"/><rect x="10" y="8" width="1.6" height="1.6" rx=".35"/><rect x="12" y="8" width="1.6" height="1.6" rx=".35"/><rect x="16" y="8" width="1.6" height="1.6" rx=".35"/><rect x="6" y="10" width="1.6" height="1.6" rx=".35"/><rect x="8" y="10" width="1.6" height="1.6" rx=".35"/><rect x="10" y="10" width="1.6" height="1.6" rx=".35"/><rect x="8" y="12" width="1.6" height="1.6" rx=".35"/><rect x="2" y="14" width="1.6" height="1.6" rx=".35"/><rect x="14" y="14" width="1.6" height="1.6" rx=".35"/><rect x="8" y="16" width="1.6" height="1.6" rx=".35"/></svg><svg class="stars" viewBox="0 0 18 18" aria-hidden="true"><circle cx="6.5" cy="4.1" r="0.90" style="animation-delay:0.12s"/><circle cx="13.5" cy="3.3" r="0.90" style="animation-delay:0.14s"/><circle cx="9.1" cy="2.5" r="0.70" style="animation-delay:1.00s"/><circle cx="5.4" cy="9.7" r="0.55" style="animation-delay:1.98s"/><circle cx="3.7" cy="5.1" r="0.90" style="animation-delay:1.40s"/><circle cx="2.9" cy="10.2" r="0.55" style="animation-delay:2.34s"/><circle cx="2.7" cy="14.0" r="0.70" style="animation-delay:1.01s"/><circle cx="9.6" cy="10.0" r="0.90" style="animation-delay:1.96s"/><circle cx="4.5" cy="10.1" r="0.90" style="animation-delay:0.45s"/><circle cx="3.4" cy="12.0" r="0.90" style="animation-delay:0.14s"/><circle cx="4.9" cy="11.5" r="0.70" style="animation-delay:1.87s"/><circle cx="8.5" cy="14.9" r="0.70" style="animation-delay:0.72s"/><circle cx="13.1" cy="11.8" r="0.55" style="animation-delay:0.20s"/><circle cx="6.2" cy="8.9" r="0.70" style="animation-delay:1.75s"/><circle cx="6.0" cy="15.7" r="0.55" style="animation-delay:1.23s"/><circle cx="4.3" cy="6.8" r="0.70" style="animation-delay:1.01s"/></svg></span></button></div>
+</header>
+<nav class="kacheln" id="menue">
+  <button data-seite="uebersicht" class="aktiv" style="--f:var(--akzent)"><span class="sym"><i class="ic ic-raster"></i></span><span><b>Übersicht</b><small>alles auf einen Blick</small></span></button>
+  <button data-seite="offen" style="--f:var(--orange)"><span class="sym"><i class="ic ic-uhr"></i></span><span><b>Offen</b><small>noch zu bezahlen</small></span><span class="zahl" id="zOffen"></span></button>
+  <button data-seite="kunden" style="--f:var(--mint)"><span class="sym"><i class="ic ic-ein"></i></span><span><b>Einnahmen</b><small>Rechnungen an Kunden</small></span></button>
+  <button data-seite="rechnungen" style="--f:var(--cyan)"><span class="sym"><i class="ic ic-stift"></i></span><span><b>Rechnungen</b><small>schreiben, E-Rechnung</small></span></button>
+  <button data-seite="ausgaben" style="--f:var(--pfirsich)"><span class="sym"><i class="ic ic-aus"></i></span><span><b>Ausgaben</b><small>Belege und Rechnungen</small></span></button>
+  <button data-seite="auswertung" style="--f:var(--buero)"><span class="sym"><i class="ic ic-chart"></i></span><span><b>Auswertung</b><small>Zeitraum und Steuer</small></span></button>
+  <button data-seite="ordner" style="--f:var(--lila)"><span class="sym"><i class="ic ic-ordner"></i></span><span><b>Ordner</b><small>Dateien wie im Finder</small></span></button>
+  <button data-seite="export" style="--f:var(--cyan)"><span class="sym"><i class="ic ic-export"></i></span><span><b>Export</b><small>DATEV und Sicherung</small></span></button>
+</nav>
+
+<main>
+  <header class="kopf">
+    <div>
+      <div class="ueber" id="ueber">Buchhaltung</div>
+      <h1 id="titel">Übersicht</h1>
+    </div>
+    <div class="aktionen">
+      <select id="jahr" title="Geschäftsjahr"></select>
+      <button class="knopf kunde" id="kKunde"><i class="ic ic-ein"></i>Einnahme hinzufügen</button>
+      <button class="knopf haupt" id="kScan"><i class="ic ic-scan"></i>Rechnung scannen</button>
+    </div>
+  </header>
+  <section id="inhalt"></section>
+</main>
+
+<dialog id="dlg" class="glas">
+  <div id="dlgInhalt"></div>
+</dialog>
+<div id="meldung"></div>
+
+<script src="/web/fl_menue.js"></script>
+<script src="/web/diagramme.js"></script>
+<script src="/web/seiten.js"></script>
+<script src="/web/ordner.js"></script>
+<script src="/web/auswertung.js"></script>
+<script src="/web/erfassen.js"></script>
+<script src="/web/datev.js"></script>
+<script src="/web/journal.js"></script>
+<script src="/web/anleitung.js"></script>
+<script src="/web/rechnungen.js"></script>
+<script src="/web/app.js"></script>
+</body>
+</html>
